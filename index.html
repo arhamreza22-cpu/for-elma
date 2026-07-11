@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Dearest Elma 🌸</title>
+    
+    <!-- 📱 MOBILE APP CONFIGURATION -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="For Elma">
+    <link rel="apple-touch-icon" href="https://images.weserv.nl/?url=i.imgur.com/WbZq8Vq.png">
+    <link rel="manifest" id="pwa-manifest">
+
+    <!-- Framework styles and fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0c10;
+            color: #f1f1f1;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-serif-romantic {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .sakura {
+            position: absolute;
+            background: linear-gradient(to bottom right, #ffb7c5, #ffa6b9);
+            border-radius: 15px 1px 15px 12px;
+            pointer-events: none;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(105vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+        .heart-pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen selection:bg-pink-200 selection:text-pink-900">
+
+    <div id="sakura-container" class="fixed inset-0 pointer-events-none z-40 overflow-hidden"></div>
+    <canvas id="stars" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+    <!-- 🌙 OPENING SCREEN -->
+    <section id="opening-screen" class="relative z-10 min-h-screen flex flex-col justify-center items-center text-center px-4 transition-opacity duration-1000">
+        <div class="max-w-2xl mx-auto space-y-8">
+            <span class="text-pink-400 text-4xl block animate-bounce">🌸</span>
+            <h1 class="font-serif-romantic text-4xl md:text-6xl text-white font-semibold leading-tight tracking-wide">
+                To My Dearest Elma <span class="text-red-500 text-3xl md:text-5xl inline-block heart-pulse">❤️</span>
+            </h1>
+            <p class="font-serif-romantic italic text-lg md:text-xl text-pink-200 max-w-lg mx-auto pt-2">
+                “Every love story begins with a single page. Ours became a whole book.”
+            </p>
+            <div class="h-px w-24 bg-gradient-to-r from-transparent via-pink-400 to-transparent mx-auto my-6"></div>
+            <p class="text-gray-300 text-sm md:text-base tracking-widest uppercase font-light">This isn’t just an app.</p>
+            <p class="text-pink-100 font-serif-romantic text-lg max-w-md mx-auto">It’s every little piece of my heart that words alone could never fully express.</p>
+            <button onclick="startJourney()" class="mt-8 px-8 py-3 bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-medium rounded-full shadow-lg shadow-pink-500/20 transform hover:scale-105 active:scale-95 transition-all duration-300 tracking-wider">
+                Open My Heart
+            </button>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main id="main-content" class="hidden relative z-10 max-w-4xl mx-auto px-4 pb-32 space-y-32 md:space-y-48">
+
+        <!-- CHAPTER ONE: OUR STORY -->
+        <section class="fade-in-section pt-16 flex flex-col items-center text-center space-y-8">
+            <div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50">Chapter One</div>
+            <h2 class="font-serif-romantic text-3xl md:text-4xl text-white">Our Story</h2>
+            <div class="min-h-[140px] md:min-h-[100px] flex items-center justify-center max-w-xl mx-auto">
+                <p id="typewriter-text" class="font-serif-romantic text-lg md:text-xl text-gray-200 leading-relaxed italic"></p>
+            </div>
+            <div id="story-photo-wrapper" class="opacity-0 transition-opacity duration-1500 w-full max-w-md mx-auto rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-[3/4] bg-gray-900 flex items-center justify-center">
+                <img id="img-spring-1" src="" alt="Spring Image" class="w-full h-full object-cover hidden">
+                <p id="placeholder-spring-1" class="text-gray-500 text-sm italic">No image uploaded yet</p>
+            </div>
+        </section>
+
+        <!-- CHAPTER TWO: THE PLACES WE CALLED OURS -->
+        <section class="fade-in-section space-y-12">
+            <div class="text-center space-y-4">
+                <div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50 inline-block">Chapter Two</div>
+                <h2 class="font-serif-romantic text-3xl md:text-4xl text-white">The Places We Called Ours</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+                <!-- Card 1: Spring -->
+                <div class="bg-gray-900/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/5 shadow-xl flex flex-col group">
+                    <div class="h-72 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                        <img id="img-spring-2" src="" alt="Spring" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 hidden">
+                        <p id="placeholder-spring-2" class="text-gray-500 text-sm italic absolute">No image uploaded yet</p>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-2xl bg-black/40 backdrop-blur-sm p-2 rounded-xl">🌸 Spring</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-center">
+                        <p class="font-serif-romantic italic text-gray-300 leading-relaxed text-center">
+                            "Spring has always been beautiful. But standing beneath those blossoms with you made me realize that beauty isn’t found in places. It’s found in who you’re standing beside."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Adventure -->
+                <div class="bg-gray-900/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/5 shadow-xl flex flex-col group">
+                    <div class="h-72 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                        <img id="img-adventure" src="" alt="Adventure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 hidden">
+                        <p id="placeholder-adventure" class="text-gray-500 text-sm italic absolute">No image uploaded yet</p>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-2xl bg-black/40 backdrop-blur-sm p-2 rounded-xl">🏔️ Adventure</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-center">
+                        <p class="font-serif-romantic italic text-gray-300 leading-relaxed text-center">
+                            "Looking at those mountains, I remember thinking how peaceful everything felt. Maybe it wasn’t the view. Maybe peace was simply standing next to you."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Our Nights -->
+                <div class="bg-gray-900/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/5 shadow-xl flex flex-col group">
+                    <div class="h-72 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                        <img id="img-nights" src="" alt="Our Nights" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 hidden">
+                        <p id="placeholder-nights" class="text-gray-500 text-sm italic absolute">No image uploaded yet</p>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-2xl bg-black/40 backdrop-blur-sm p-2 rounded-xl">🎆 Our Nights</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-center">
+                        <p class="font-serif-romantic italic text-gray-300 leading-relaxed text-center">
+                            "Cities shine with millions of lights. Yet somehow, your smile always managed to outshine every one of them."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Disney -->
+                <div class="bg-gray-900/40 backdrop-blur-md rounded-2xl overflow-hidden border border-white/5 shadow-xl flex flex-col group">
+                    <div class="h-72 overflow-hidden relative bg-gray-900 flex items-center justify-center">
+                        <img id="img-disney" src="" alt="Disney" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 hidden">
+                        <p id="placeholder-disney" class="text-gray-500 text-sm italic absolute">No image uploaded yet</p>
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
+                        <span class="absolute bottom-4 left-4 text-2xl bg-black/40 backdrop-blur-sm p-2 rounded-xl">🌍 Disney</span>
+                    </div>
+                    <div class="p-6 flex-grow flex flex-col justify-center">
+                        <p class="font-serif-romantic italic text-gray-300 leading-relaxed text-center">
+                            "The happiest place on Earth became even happier because I got to experience it with you."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER THREE: IF I COULD DESCRIBE YOU -->
+        <section class="fade-in-section flex flex-col items-center text-center space-y-8">
+            <div class="space-y-4">
+                <div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50 inline-block">Chapter Three</div>
+                <h2 class="font-serif-romantic text-3xl md:text-4xl text-white">If I Could Describe You</h2>
+            </div>
+            <div class="relative flex flex-col items-center justify-center py-8">
+                <button onclick="revealNextReason()" class="focus:outline-none group relative z-10 bg-transparent border-0 cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 text-red-500 fill-current heart-pulse group-hover:scale-110 group-active:scale-95 transition-transform duration-300 filter drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]" viewBox="0 0 20 20">
+                        <path d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
+                    </svg>
+                </button>
+                <span id="reason-counter" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-white font-bold text-sm pointer-events-none z-20">1/30</span>
+            </div>
+            <div class="w-full max-w-lg min-h-[100px] bg-gradient-to-b from-gray-900/60 to-gray-900/20 backdrop-blur-sm border border-white/5 rounded-2xl p-6 flex items-center justify-center shadow-lg">
+                <p id="reason-display" class="font-serif-romantic text-xl text-pink-100 italic transition-all duration-300">❤️ Click the heart above to begin...</p>
+            </div>
+        </section>
+
+        <!-- CHAPTER FOUR: OUR LITTLE QUIZ -->
+        <section class="fade-in-section space-y-12 relative">
+            <div id="quiz-heart-shower" class="absolute inset-0 pointer-events-none overflow-hidden z-30"></div>
+            <div class="text-center space-y-4">
+                <div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50 inline-block">Chapter Four</div>
+                <h2 class="font-serif-romantic text-3xl md:text-4xl text-white">Our Little Quiz</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 rounded-2xl p-6 space-y-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-medium text-pink-200 border-b border-white/5 pb-3">Question 1</h3>
+                        <p class="text-white text-xl font-serif-romantic mt-4">Who is the cutest?</p>
+                    </div>
+                    <div class="space-y-3 pt-4">
+                        <button onclick="handleQuizOne('Arham')" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors focus:outline-none flex items-center justify-between group"><span>⭕ Arham</span></button>
+                        <button onclick="handleQuizOne('Elma')" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors focus:outline-none flex items-center justify-between group"><span>⭕ Elma</span></button>
+                        <button onclick="handleQuizOne('Both')" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors focus:outline-none flex items-center justify-between group"><span>⭕ Both</span></button>
+                    </div>
+                    <div class="min-h-[40px] flex items-center justify-center bg-black/20 rounded-xl p-2 mt-4"><p id="quiz-one-feedback" class="text-sm font-medium text-pink-400 italic text-center"></p></div>
+                </div>
+                <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 rounded-2xl p-6 space-y-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-medium text-pink-200 border-b border-white/5 pb-3">Question 2</h3>
+                        <p class="text-white text-xl font-serif-romantic mt-4">Who stole Arham’s heart?</p>
+                    </div>
+                    <div class="space-y-3 pt-4">
+                        <button onclick="handleQuizTwo('Japan')" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors focus:outline-none flex items-center justify-between group"><span>🌸 Japan</span></button>
+                        <button onclick="handleQuizTwo('Mountains')" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors focus:outline-none flex items-center justify-between group"><span>🏔️ Mountains</span></button>
+                        <button onclick="handleQuizTwo('Elma')" class="w-full text-left px-4 py-3 rounded-xl bg-white/5 hover:bg-gradient-to-r hover:from-pink-500/20 hover:to-red-500/20 border border-white/10 transition-all focus:outline-none flex items-center justify-between group"><span class="font-semibold text-pink-300">❤️ Elma</span></button>
+                    </div>
+                    <div class="min-h-[40px] flex items-center justify-center bg-black/20 rounded-xl p-2 mt-4"><p id="quiz-two-feedback" class="text-sm font-medium text-pink-400 italic text-center"></p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHAPTER FIVE -->
+        <section id="chapter-five" class="fade-in-section flex flex-col items-center justify-center text-center min-h-[400px] transition-all duration-1000 p-8 rounded-3xl border border-white/5 bg-gradient-to-b from-gray-950/80 to-transparent">
+            <div class="space-y-6 max-w-xl">
+                <div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50 inline-block">Chapter Five</div>
+                <h2 class="font-serif-romantic text-3xl md:text-4xl text-white">Close Your Eyes</h2>
+                <div id="countdown-wrapper" class="py-6 space-y-4">
+                    <p id="meditation-prompt" class="text-xl font-serif-romantic text-pink-100 italic">Close your eyes for five seconds.<br>Think about your happiest memory with me.</p>
+                    <div id="timer-display" class="text-5xl font-light font-serif-romantic text-pink-400 my-4 tracking-widest">5</div>
+                    <button id="start-timer-btn" onclick="startMemoryTimer()" class="px-6 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-sm tracking-wider transition-colors">I'm Ready</button>
+                </div>
+                <p id="post-meditation-text" class="hidden font-serif-romantic text-xl text-pink-200 italic leading-relaxed pt-4 transition-opacity duration-1000 opacity-0">Whatever memory you thought of…<br><br><span class="text-white text-2xl font-semibold not-italic block mt-2">I hope one day we’ll have hundreds more just like it.</span></p>
+            </div>
+        </section>
+
+        <!-- 🎉 ADDED GALLERY SECTION: OUR MEMORIES TOGETHER -->
+        <section class="fade-in-section space-y-12">
+            <div class="text-center space-y-4">
+                <div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50 inline-block">Our Gallery</div>
+                <h2 class="font-serif-romantic text-3xl md:text-4xl text-white">Moments Shared With You</h2>
+                <p class="font-serif-romantic text-sm text-gray-400 italic max-w-md mx-auto">A small collection of beautiful timelines, snapshots, and details I always hold close to my heart.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                <!-- Gallery Item 1 -->
+                <div class="aspect-square bg-gray-900 rounded-xl overflow-hidden relative border border-white/5 shadow group flex items-center justify-center">
+                    <img id="img-gal-1" src="" alt="Memory 1" class="w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-500">
+                    <p id="placeholder-gal-1" class="text-gray-600 text-[10px] italic">Empty Slot</p>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="aspect-square bg-gray-900 rounded-xl overflow-hidden relative border border-white/5 shadow group flex items-center justify-center">
+                    <img id="img-gal-2" src="" alt="Memory 2" class="w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-500">
+                    <p id="placeholder-gal-2" class="text-gray-600 text-[10px] italic">Empty Slot</p>
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="aspect-square bg-gray-900 rounded-xl overflow-hidden relative border border-white/5 shadow group flex items-center justify-center">
+                    <img id="img-gal-3" src="" alt="Memory 3" class="w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-500">
+                    <p id="placeholder-gal-3" class="text-gray-600 text-[10px] italic">Empty Slot</p>
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="aspect-square bg-gray-900 rounded-xl overflow-hidden relative border border-white/5 shadow group flex items-center justify-center">
+                    <img id="img-gal-4" src="" alt="Memory 4" class="w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-500">
+                    <p id="placeholder-gal-4" class="text-gray-600 text-[10px] italic">Empty Slot</p>
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="aspect-square bg-gray-900 rounded-xl overflow-hidden relative border border-white/5 shadow group flex items-center justify-center">
+                    <img id="img-gal-5" src="" alt="Memory 5" class="w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-500">
+                    <p id="placeholder-gal-5" class="text-gray-600 text-[10px] italic">Empty Slot</p>
+                </div>
+                <!-- Gallery Item 6 -->
+                <div class="aspect-square bg-gray-900 rounded-xl overflow-hidden relative border border-white/5 shadow group flex items-center justify-center">
+                    <img id="img-gal-6" src="" alt="Memory 6" class="w-full h-full object-cover hidden group-hover:scale-105 transition-transform duration-500">
+                    <p id="placeholder-gal-6" class="text-gray-600 text-[10px] italic">Empty Slot</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL CHAPTER: THE LETTER -->
+        <section class="fade-in-section flex flex-col items-center justify-center min-h-[500px]">
+            <div class="text-center space-y-4 mb-12"><div class="text-xs uppercase tracking-widest text-pink-400 font-semibold bg-pink-950/40 px-4 py-1.5 rounded-full border border-pink-900/50 inline-block">Final Chapter</div></div>
+            <div id="envelope-container" class="w-full max-w-md relative flex flex-col items-center py-12 transition-all duration-700">
+                <button onclick="openEnvelope()" class="focus:outline-none group transform hover:scale-105 active:scale-95 transition-all duration-300">
+                    <div class="w-64 h-44 bg-gradient-to-br from-amber-50 to-amber-100 rounded-lg shadow-2xl relative border-2 border-amber-200/50 flex items-center justify-center overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-0 w-0 border-t-[88px] border-t-amber-200/80 border-x-[128px] border-x-transparent origin-top group-hover:opacity-90 transition-all duration-500"></div>
+                        <div class="w-56 h-36 bg-white rounded shadow-sm border border-gray-100 flex flex-col items-center justify-center p-4 text-center z-10 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="text-gray-400 text-xs tracking-widest uppercase block mb-1">Letter inside</span>
+                            <span class="font-serif-romantic text-gray-800 font-semibold text-sm">Open when you're ready.</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+
+            <div id="final-letter" class="hidden w-full max-w-2xl bg-gradient-to-b from-amber-50 to-orange-50 rounded-2xl shadow-2xl p-8 md:p-12 text-gray-900 border border-amber-200/60 leading-relaxed opacity-0 transition-opacity duration-1500 space-y-6">
+                <div class="flex justify-between items-center border-b border-amber-200 pb-4"><h3 class="font-serif-romantic text-2xl md:text-3xl text-amber-900 font-bold tracking-wide">My Dearest Elma,</h3><span class="text-red-500 text-2xl">❤️</span></div>
+                <div class="font-serif-romantic text-base md:text-lg text-gray-800 space-y-6 leading-loose">
+                    <p>Before I finish this letter, there is something I need to say.</p>
+                    <p class="text-amber-950/90 italic pl-4 border-l-2 border-red-300">I’m sorry that I haven’t always loved you in the way you deserved to be loved.<br>I’m sorry I didn’t surprise you with flowers as often as I should have.<br>I’m sorry I didn’t celebrate you more.<br>I’m sorry I didn’t take you on more thoughtful dates.</p>
+                    <p>I’m sorry that I didn’t always return the little gestures you gave me so effortlessly. You loved me through your actions, your kindness, and the smallest details. There were times when I failed to give you that same feeling in return.</p>
+                    <p class="font-medium text-lg text-red-900">Most of all… I’m sorry if I ever made you feel like you weren’t loved.</p>
+                    <p>Because the truth is… <strong>I have loved you every single day.</strong> Sometimes I simply wasn’t good at showing it. And for that, I am truly sorry.</p>
+                    <p>You deserve someone who makes you feel appreciated, cherished, celebrated, and chosen every single day. <strong>I want to become that man.</strong> Not because I have to. But because loving you has shown me the kind of man I want to be.</p>
+                    <p>I can’t change the moments we’ve already lived. But I can promise you this:</p>
+                    <ul class="space-y-2 pl-4 list-none text-amber-900 font-medium">
+                        <li>💐 I’ll be more thoughtful.</li>
+                        <li>✨ I’ll celebrate you more.</li>
+                        <li>🌹 I’ll surprise you with flowers.</li>
+                        <li>🗺️ I’ll take you on the dates you’ve always deserved.</li>
+                        <li>🔍 I’ll notice the little things.</li>
+                        <li>📣 I’ll love you louder through my actions, not just my words.</li>
+                        <li>🛡️ I’ll become someone who makes you feel safe, valued, and deeply loved.</li>
+                    </ul>
+                    <p>Thank you for staying beside me. Thank you for believing in us. Thank you for loving me, even during the moments when I wasn’t the best at showing how much you meant to me.</p>
+                    <p class="text-xl text-center font-bold text-rose-900 py-4 font-cursive tracking-wider">If I could choose a thousand times…<br>I would still choose you. Again. And again. And again.</p>
+                    <p>I pray that years from now, we’ll look back at this website together and smile, knowing that this wasn’t just an apology. It was the moment I decided to become a better man for the woman I love most.</p>
+                    <p class="font-semibold">Because there is one thing I never want you to doubt: I love you. With every beat of my heart. With every prayer I make. With every dream I have for the future.</p>
+                    <p>And if Allah wills it, I want to spend that future by your side, continuing to choose you every single day.</p>
+                </div>
+                <div class="pt-8 border-t border-amber-200 flex flex-col items-end"><span class="font-cursive text-2xl text-amber-900 font-bold">Forever yours,</span><span class="font-serif-romantic text-xl font-bold text-rose-700 mt-1 flex items-center gap-1">❤️ Arham</span></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 🛠️ SECURE ONE-TIME EDITABLE CONTROL PANEL -->
+    <div id="admin-panel" class="fixed bottom-4 left-4 right-4 z-50 max-w-md mx-auto bg-slate-900 border border-slate-700 shadow-2xl rounded-2xl p-4 text-xs font-mono text-slate-300 hidden">
+        <div class="font-bold text-pink-400 mb-2 flex justify-between items-center">
+            <span>⚙️ SYSTEM APP CONTROL PANEL</span>
+        </div>
+        <div class="max-h-60 overflow-y-auto space-y-3 pr-1">
+            <div>
+                <label class="block mb-1 text-pink-300">Chapter 1: Spring Main Photo:</label>
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-spring-1', 'img-spring-2'], ['placeholder-spring-1', 'placeholder-spring-2'])" class="w-full text-slate-400 file:mr-2 file:py-0.5 file:px-1.5 file:rounded file:border-0 file:text-[10px] file:bg-pink-950 file:text-pink-300 cursor-pointer">
+            </div>
+            <div>
+                <label class="block mb-1 text-sky-300">Chapter 2: Adventure Photo:</label>
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-adventure'], ['placeholder-adventure'])" class="w-full text-slate-400 file:mr-2 file:py-0.5 file:px-1.5 file:rounded file:border-0 file:text-[10px] file:bg-sky-950 file:text-sky-300 cursor-pointer">
+            </div>
+            <div>
+                <label class="block mb-1 text-purple-300">Chapter 2: Our Nights Photo:</label>
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-nights'], ['placeholder-nights'])" class="w-full text-slate-400 file:mr-2 file:py-0.5 file:px-1.5 file:rounded file:border-0 file:text-[10px] file:bg-purple-950 file:text-purple-300 cursor-pointer">
+            </div>
+            <div>
+                <label class="block mb-1 text-amber-300">Chapter 2: Disney Photo:</label>
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-disney'], ['placeholder-disney'])" class="w-full text-slate-400 file:mr-2 file:py-0.5 file:px-1.5 file:rounded file:border-0 file:text-[10px] file:bg-amber-950 file:text-amber-300 cursor-pointer">
+            </div>
+            <div class="h-px bg-slate-700 my-2"></div>
+            <p class="text-pink-400 font-semibold mb-1">🖼️ Extra Memory Gallery Grid:</p>
+            <div class="space-y-2 pl-1">
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-gal-1'], ['placeholder-gal-1'])" class="w-full text-slate-400 file:mr-2 file:bg-slate-800 file:text-slate-300 file:text-[10px] cursor-pointer">
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-gal-2'], ['placeholder-gal-2'])" class="w-full text-slate-400 file:mr-2 file:bg-slate-800 file:text-slate-300 file:text-[10px] cursor-pointer">
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-gal-3'], ['placeholder-gal-3'])" class="w-full text-slate-400 file:mr-2 file:bg-slate-800 file:text-slate-300 file:text-[10px] cursor-pointer">
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-gal-4'], ['placeholder-gal-4'])" class="w-full text-slate-400 file:mr-2 file:bg-slate-800 file:text-slate-300 file:text-[10px] cursor-pointer">
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-gal-5'], ['placeholder-gal-5'])" class="w-full text-slate-400 file:mr-2 file:bg-slate-800 file:text-slate-300 file:text-[10px] cursor-pointer">
+                <input type="file" accept="image/*" onchange="uploadPhoto(event, ['img-gal-6'], ['placeholder-gal-6'])" class="w-full text-slate-400 file:mr-2 file:bg-slate-800 file:text-slate-300 file:text-[10px] cursor-pointer">
+            </div>
+        </div>
+        <button onclick="lockSystemPermanently()" class="w-full mt-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition-colors cursor-pointer">
+            🔒 Finalize & Lock Web App
+        </button>
+    </div>
+
+    <script>
+        // Inject PWA Manifest for Mobile Installation
+        const manifestObj = {
+            "short_name": "For Elma",
+            "name": "To My Dearest Elma",
+            "icons": [{ "src": "https://images.weserv.nl/?url=i.imgur.com/WbZq8Vq.png", "type": "image/png", "sizes": "512x512" }],
+            "start_url": window.location.href,
+            "background_color": "#0b0c10",
+            "theme_color": "#0b0c10",
+            "display": "standalone",
+            "orientation": "portrait"
+        };
+        document.getElementById('pwa-manifest').setAttribute('href', 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestObj)));
+
+        // Automatic engine uploader setup
+        function uploadPhoto(event, imgIds, placeholderIds) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64Data = e.target.result;
+                    imgIds.forEach(id => {
+                        const img = document.getElementById(id);
+                        img.src = base64Data;
+                        img.classList.remove('hidden');
+                    });
+                    placeholderIds.forEach(id => { document.getElementById(id).classList.add('hidden'); });
+                    localStorage.setItem(imgIds[0], base64Data);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function lockSystemPermanently() {
+            localStorage.setItem('elma_letter_permanent_lock', 'true');
+            document.getElementById('admin-panel').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const tracking = [
+                { key: 'img-spring-1', targets: ['img-spring-1', 'img-spring-2'], placeholders: ['placeholder-spring-1', 'placeholder-spring-2'] },
+                { key: 'img-adventure', targets: ['img-adventure'], placeholders: ['placeholder-adventure'] },
+                { key: 'img-nights', targets: ['img-nights'], placeholders: ['placeholder-nights'] },
+                { key: 'img-disney', targets: ['img-disney'], placeholders: ['placeholder-disney'] },
+                { key: 'img-gal-1', targets: ['img-gal-1'], placeholders: ['placeholder-gal-1'] },
+                { key: 'img-gal-2', targets: ['img-gal-2'], placeholders: ['placeholder-gal-2'] },
+                { key: 'img-gal-3', targets: ['img-gal-3'], placeholders: ['placeholder-gal-3'] },
+                { key: 'img-gal-4', targets: ['img-gal-4'], placeholders: ['placeholder-gal-4'] },
+                { key: 'img-gal-5', targets: ['img-gal-5'], placeholders: ['placeholder-gal-5'] },
+                { key: 'img-gal-6', targets: ['img-gal-6'], placeholders: ['placeholder-gal-6'] }
+            ];
+            
+            tracking.forEach(item => {
+                const savedImg = localStorage.getItem(item.key);
+                if (savedImg) {
+                    item.targets.forEach(id => {
+                        const img = document.getElementById(id);
+                        img.src = savedImg; img.classList.remove('hidden');
+                    });
+                    item.placeholders.forEach(id => { document.getElementById(id).classList.add('hidden'); });
+                }
+            });
+            
+            // Check one-time permanent memory lock
+            if (localStorage.getItem('elma_letter_permanent_lock') !== 'true') {
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        });
+
+        // App Interactive Navigation Controls
+        const descriptiveReasons = [
+            "Your smile feels like home. 🏡", "You make ordinary days unforgettable. ✨", "I admire your kindness. 🌸",
+            "You care about people with your whole heart. ❤️", "Thank you for believing in me. 🌟", "Thank you for being patient with me. 🕊️",
+            "Thank you for loving me. ♾️", "The way your eyes light up when you're happy is my favorite sight. 👀",
+            "Your voice can calm the loudest storms in my mind. 🌊", "You have the most beautiful soul I have ever encountered. ✨",
+            "Every prayer of mine always includes your name. 🤲", "You are my best friend and my safest sanctuary. 🏰",
+            "I love how thoughtful and intentional you are with everything. 💭", "Your strength inspires me to become a better version of myself every single day. 💪",
+            "Holding your hand makes me feel like I can conquer absolutely anything. 🤝", "You possess an incredible capacity for understanding and empathy. 🧠",
+            "The world simply feels right when you are next to me. 🌍", "You make me laugh harder than anyone else ever could. 😂",
+            "I love the beautiful future we are building together block by block. 🪵", "Your heart is a masterpiece of pure grace and compassion. 🎨",
+            "You handle things with such absolute elegance and dignity. 🦢", "Just thinking about you makes the hardest days infinitely brighter. ☀️",
+            "You notice the small details that everyone else overlooks. 🔍", "Your love is a gift that I promise to never take for granted. 🎁",
+            "I love the way we can communicate completely without saying a single word. 🤫", "You bring an unexplainable sense of peace wherever you go. 🧘",
+            "Your presence makes anywhere feel premium and magical. 🪄", "Thank you for being my constant teammate in this beautiful journey. 🏆",
+            "I love you not only for who you are, but for who I become beside you. 🌱", "You are my answered prayer, my present bliss, and my entire future. 💍"
+        ];
+        let currentReasonIndex = 0;
+
+        function startJourney() {
+            document.getElementById('opening-screen').classList.add('opacity-0');
+            setTimeout(() => {
+                document.getElementById('opening-screen').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                startTypewriter();
+                initScrollObserver();
+            }, 1000);
+        }
+
+        function initScrollObserver() {
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
+            sections.forEach(section => observer.observe(section));
+        }
+
+        const typewriterLines = [
+            "There are nearly eight billion people in this world.", "Yet somehow, my journey led me to you.",
+            "Looking back now, I don’t think it was luck.", "I think Allah wrote our story long before we ever met.",
+            "And every chapter since then has been brighter because you’ve been in it."
+        ];
+        let lineIdx = 0, charIdx = 0;
+        function startTypewriter() {
+            const target = document.getElementById('typewriter-text');
+            if (lineIdx < typewriterLines.length) {
+                if (charIdx < typewriterLines[lineIdx].length) {
+                    target.innerHTML += typewriterLines[lineIdx].charAt(charIdx);
+                    charIdx++;
+                    setTimeout(startTypewriter, 40);
+                } else {
+                    target.innerHTML += "<br><br>";
+                    lineIdx++; charIdx = 0;
+                    setTimeout(startTypewriter, 700);
+                }
+            } else {
+                document.getElementById('story-photo-wrapper').classList.remove('opacity-0');
+                document.getElementById('story-photo-wrapper').classList.add('opacity-100');
+            }
+        }
+
+        function revealNextReason() {
+            const display = document.getElementById('reason-display');
+            const counter = document.getElementById('reason-counter');
+            display.classList.add('opacity-0');
+            setTimeout(() => {
+                display.innerText = descriptiveReasons[currentReasonIndex];
+                counter.innerText = `${currentReasonIndex + 1}/30`;
+                display.classList.remove('opacity-0');
+                currentReasonIndex = (currentReasonIndex + 1) % descriptiveReasons.length;
+            }, 300);
+        }
+
+        function handleQuizOne(answer) {
+            const feedback = document.getElementById('quiz-one-feedback');
+            if (answer === 'Elma') { feedback.innerText = "Correct. ✨"; feedback.className = "text-sm font-medium text-green-400 italic text-center"; }
+            else if (answer === 'Arham') { feedback.innerText = "Nice try 😂"; feedback.className = "text-sm font-medium text-amber-400 italic text-center"; }
+            else { feedback.innerText = "I’ll accept that. 💖"; feedback.className = "text-sm font-medium text-pink-400 italic text-center"; }
+        }
+
+        function handleQuizTwo(answer) {
+            const feedback = document.getElementById('quiz-two-feedback');
+            if (answer === 'Elma') {
+                feedback.innerText = "Correct! Your love completely captured my heart. ❤️";
+                feedback.className = "text-sm font-medium text-red-400 font-bold text-center";
+                triggerHeartShower();
+            } else { feedback.innerText = "Wrong... guess again! 🧐"; feedback.className = "text-sm font-medium text-gray-400 italic text-center"; }
+        }
+
+        function triggerHeartShower() {
+            const container = document.getElementById('quiz-heart-shower');
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'absolute text-xl pointer-events-none transition-all duration-1000 ease-out';
+                heart.style.left = Math.random() * 100 + '%'; heart.style.top = '100%';
+                heart.style.transform = `scale(${Math.random() * 0.6 + 0.6})`;
+                container.appendChild(heart);
+                setTimeout(() => {
+                    heart.style.top = Math.random() * 20 + '%'; heart.style.opacity = '0';
+                    heart.style.transform += ` translateX(${(Math.random() - 0.5) * 100}px) rotate(${Math.random() * 360}deg)`;
+                }, 50);
+                setTimeout(() => heart.remove(), 1050);
+            }
+        }
+
+        function startMemoryTimer() {
+            const btn = document.getElementById('start-timer-btn');
+            const display = document.getElementById('timer-display');
+            const prompt = document.getElementById('meditation-prompt');
+            const postText = document.getElementById('post-meditation-text');
+            btn.classList.add('hidden');
+            document.getElementById('chapter-five').style.backgroundColor = '#050508';
+            let count = 5;
+            const interval = setInterval(() => {
+                count--; display.innerText = count;
+                if (count === 0) {
+                    clearInterval(interval);
+                    display.classList.add('hidden'); prompt.classList.add('hidden');
+                    postText.classList.remove('hidden');
+                    setTimeout(() => { postText.classList.remove('opacity-0'); postText.classList.add('opacity-100'); }, 50);
+                }
+            }, 1000);
+        }
+
+        function openEnvelope() {
+            const container = document.getElementById('envelope-container');
+            const letter = document.getElementById('final-letter');
+            container.classList.add('opacity-0', 'scale-90');
+            setTimeout(() => {
+                container.classList.add('hidden'); letter.classList.remove('hidden');
+                setTimeout(() => {
+                    letter.classList.remove('opacity-0'); letter.classList.add('opacity-100');
+                    letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 50);
+            }, 700);
+        }
+
+        // Ambient Rendering Canvas System
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let starsArray = [];
+        function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas); resizeCanvas();
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width; this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5; this.alpha = Math.random();
+                this.alphaChange = Math.random() * 0.015 + 0.005;
+            }
+            draw() {
+                ctx.save(); ctx.globalAlpha = this.alpha; ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+            }
+            update() { this.alpha += this.alphaChange; if (this.alpha > 1 || this.alpha < 0) this.alphaChange = -this.alphaChange; }
+        }
+        for (let i = 0; i < 100; i++) starsArray.push(new Star());
+        function animateStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            starsArray.forEach(star => { star.update(); star.draw(); });
+            requestAnimationFrame(animateStars);
+        }
+        animateStars();
+
+        const sakuraContainer = document.getElementById('sakura-container');
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'sakura'; petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.width = petal.style.height = Math.random() * 10 + 8 + 'px';
+            petal.style.animationDuration = Math.random() * 4 + 6 + 's';
+            sakuraContainer.appendChild(petal); setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 400);
+    </script>
+</body>
+</html>
